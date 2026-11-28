@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Subash P — Cloud & AWS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-a:#0B0F2B; --bg-b:#1A1454; --bg-c:#0D1230;
+    --ink:#F5F7FF; --ink-dim:#A9B2D9;
+    --orange:#FF9D2E; --cyan:#5EEAD4; --pink:#F472B6; --violet:#A78BFA;
+    --glass:rgba(255,255,255,.055); --glass-b:rgba(255,255,255,.14);
+    box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:env(safe-area-inset-top,0px);}
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important;} }
+  body{margin:0; min-height:100%; background:var(--bg-a); color:var(--ink); font-family:'Space Grotesk',sans-serif; line-height:1.55; overflow-x:hidden;}
+  .serif{font-family:'Fraunces',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit}
+  .wrap{max-width:880px; margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+  section{padding:100px 0;}
+
+  /* atmosphere */
+  .sky{position:fixed; inset:0; z-index:0; overflow:hidden; background:radial-gradient(ellipse 120% 80% at 50% -10%, var(--bg-b), var(--bg-a) 55%);}
+  .blob{position:absolute; border-radius:50%; filter:blur(70px); opacity:.35; animation:drift 26s ease-in-out infinite alternate;}
+  .b1{width:480px; height:480px; background:var(--orange); top:-140px; left:-120px; animation-duration:30s;}
+  .b2{width:420px; height:420px; background:var(--violet); top:120px; right:-160px; animation-duration:24s;}
+  .b3{width:380px; height:380px; background:var(--cyan); bottom:-160px; left:30%; opacity:.22; animation-duration:34s;}
+  @keyframes drift{ from{transform:translate(0,0) scale(1);} to{transform:translate(40px,60px) scale(1.08);} }
+
+  header.nav{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; backdrop-filter:blur(10px); background:rgba(11,15,43,.6); border-bottom:1px solid var(--glass-b);}
+  .nav-row{display:flex; justify-content:space-between; align-items:center; padding:18px 24px; max-width:880px; margin:0 auto;}
+  .nav-row .tag{font-size:14px; color:var(--cyan); font-weight:500;}
+  .nav-row nav a{margin-left:24px; font-size:14px; color:var(--ink-dim); text-decoration:none; transition:color .2s;}
+  .nav-row nav a:hover{color:var(--orange)}
+
+  .hero{padding-top:110px; padding-bottom:70px;}
+  .hero .region{display:inline-block; font-size:13px; color:var(--cyan); margin-bottom:22px; padding:6px 14px; border:1px solid var(--glass-b); border-radius:100px; background:var(--glass);}
+  .hero h1{font-family:'Fraunces',serif; font-weight:600; font-size:clamp(40px,7vw,68px); line-height:1.06; margin:0 0 20px;}
+  .hero h1 em{font-style:italic; color:var(--orange);}
+  .hero p{font-size:19px; color:var(--ink-dim); max-width:520px; margin:0 0 34px;}
+  .btn-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{display:inline-block; padding:13px 26px; border-radius:100px; text-decoration:none; font-size:15px; font-weight:600; transition:transform .2s, box-shadow .2s;}
+  .btn.solid{background:linear-gradient(135deg, var(--orange), #ffbe62); color:#1a1200; box-shadow:0 8px 24px rgba(255,157,46,.25);}
+  .btn.solid:hover{transform:translateY(-2px); box-shadow:0 12px 30px rgba(255,157,46,.4);}
+  .btn.ghost{border:1px solid var(--glass-b); color:var(--ink); background:var(--glass);}
+  .btn.ghost:hover{border-color:var(--cyan); color:var(--cyan);}
+
+  h2.eyebrow{font-size:14px; color:var(--cyan); margin:0 0 10px; font-weight:500;}
+  h3.title{font-family:'Fraunces',serif; font-size:32px; margin:0 0 30px; font-weight:600;}
+
+  .glass{background:var(--glass); border:1px solid var(--glass-b); border-radius:20px; backdrop-filter:blur(6px);}
+
+  .about p{color:var(--ink-dim); font-size:17px; max-width:640px;}
+
+  .skill-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px;}
+  .skill{padding:20px; transition:transform .25s, box-shadow .25s; border-left:3px solid var(--c);}
+  .skill:hover{transform:translateY(-4px); box-shadow:0 14px 30px rgba(0,0,0,.35);}
+  .skill .svc{font-weight:600; font-size:16px; display:block; margin-bottom:6px; color:var(--c);}
+  .skill .desc{font-size:13.5px; color:var(--ink-dim);}
+  .also{margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;}
+  .pill{border:1px solid var(--glass-b); background:var(--glass); padding:9px 16px; border-radius:100px; font-size:13.5px; color:var(--ink-dim);}
+
+  .cert{padding:32px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;}
+  .cert .name{font-family:'Fraunces',serif; font-size:21px; font-weight:600;}
+  .cert .issuer{color:var(--ink-dim); font-size:14px; margin-top:4px;}
+  .badge{font-size:13px; font-weight:600; color:#1a1200; background:linear-gradient(135deg,var(--orange),#ffbe62); padding:8px 16px; border-radius:100px;}
+
+  .timeline{position:relative; padding-left:30px;}
+  .timeline::before{content:""; position:absolute; left:5px; top:6px; bottom:6px; width:2px; background:linear-gradient(var(--cyan),var(--violet),var(--orange));}
+  .titem{position:relative; margin-bottom:32px;}
+  .titem:last-child{margin-bottom:0;}
+  .titem::before{content:""; position:absolute; left:-30px; top:5px; width:11px; height:11px; border-radius:50%; background:var(--bg-a); border:2px solid var(--cyan);}
+  .titem .yr{font-family:'IBM Plex Mono',monospace; color:var(--cyan); font-size:13px;}
+  .titem .school{font-weight:600; font-size:18px; margin:4px 0 2px;}
+  .titem .score{color:var(--ink-dim); font-size:14px;}
+
+  .interests{display:flex; gap:12px; flex-wrap:wrap;}
+  .interests .pill{color:var(--ink); font-size:15px;}
+
+  .langs{display:flex; gap:44px; flex-wrap:wrap;}
+  .langs .l .name{font-family:'Fraunces',serif; font-weight:600; margin-bottom:4px; font-size:18px;}
+  .langs .l .modes{font-size:13px; color:var(--ink-dim);}
+
+  footer{padding:70px 0 50px;}
+  .foot-card{padding:44px; text-align:center;}
+  .foot-card h3{font-family:'Fraunces',serif; font-size:34px; margin:0 0 16px;}
+  .email{display:inline-block; margin-top:6px; color:var(--bg-a); background:linear-gradient(135deg,var(--cyan),#8ff5e8); text-decoration:none; font-weight:600; font-size:16px; padding:12px 26px; border-radius:100px; transition:transform .2s;}
+  .email:hover{transform:translateY(-2px);}
+  .copy{color:var(--ink-dim); font-size:13px; margin-top:36px; text-align:center;}
+
+  @media (max-width:600px){ section{padding:64px 0;} .nav-row nav{display:none;} .foot-card{padding:30px;} }
+</style>
+</head>
+<body>
+
+<div class="sky"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<header class="nav">
+  <div class="nav-row">
+    <div class="tag">Subash P</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#cert">Certification</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <span class="region">AWS Certified Solutions Architect – Associate</span>
+  <h1>Building a career<br>in the <em>cloud.</em></h1>
+  <p>Computer Science graduate with a growing focus on AWS infrastructure — networking, compute, storage, and the services that hold them together.</p>
+  <div class="btn-row">
+    <a class="btn solid" href="#contact">Get in touch</a>
+    <a class="btn ghost" href="#skills">See the stack</a>
+  </div>
+</div>
+
+<section id="about" class="wrap about">
+  <h2 class="eyebrow">About</h2>
+  <h3 class="title">From a CS degree to the AWS console</h3>
+  <p>Subash completed his B.Sc. in Computer Science at SRM University in 2022, and has since focused his learning on cloud computing — specifically the AWS ecosystem. That focus is backed by an AWS Certified Solutions Architect – Associate certification, along with working knowledge of Python and HTML for building and scripting around cloud infrastructure.</p>
+</section>
+
+<section id="skills" class="wrap">
+  <h2 class="eyebrow">Skills</h2>
+  <h3 class="title">The AWS stack, service by service</h3>
+  <div class="skill-grid">
+    <div class="glass skill" style="--c:var(--orange)"><span class="svc">VPC</span><span class="desc">Isolated network foundation</span></div>
+    <div class="glass skill" style="--c:var(--cyan)"><span class="svc">EC2</span><span class="desc">Compute instances</span></div>
+    <div class="glass skill" style="--c:var(--pink)"><span class="svc">IAM</span><span class="desc">Access & permissions</span></div>
+    <div class="glass skill" style="--c:var(--violet)"><span class="svc">S3</span><span class="desc">Object storage</span></div>
+    <div class="glass skill" style="--c:var(--orange)"><span class="svc">CloudFront</span><span class="desc">Content delivery</span></div>
+    <div class="glass skill" style="--c:var(--cyan)"><span class="svc">CloudWatch</span><span class="desc">Monitoring & logs</span></div>
+    <div class="glass skill" style="--c:var(--pink)"><span class="svc">SNS</span><span class="desc">Messaging & alerts</span></div>
+  </div>
+  <div class="also">
+    <span class="pill">Python</span>
+    <span class="pill">HTML</span>
+    <span class="pill">MS Office</span>
+  </div>
+</section>
+
+<section id="cert" class="wrap">
+  <h2 class="eyebrow">Certification</h2>
+  <h3 class="title">Verified by AWS</h3>
+  <div class="glass cert">
+    <div>
+      <div class="name">AWS Certified Solutions Architect – Associate</div>
+      <div class="issuer">Amazon Web Services</div>
+    </div>
+    <div class="badge">Certified</div>
+  </div>
+</section>
+
+<section id="education" class="wrap">
+  <h2 class="eyebrow">Education</h2>
+  <h3 class="title">Academic background</h3>
+  <div class="timeline">
+    <div class="titem">
+      <div class="yr">2022</div>
+      <div class="school">B.Sc. Computer Science — SRM University</div>
+      <div class="score">74%</div>
+    </div>
+    <div class="titem">
+      <div class="yr">2019</div>
+      <div class="school">12th Standard</div>
+      <div class="score">56%</div>
+    </div>
+    <div class="titem">
+      <div class="yr">2017</div>
+      <div class="school">10th Standard — Morning Star Matriculation Hr. Sec. School</div>
+      <div class="score">84%</div>
+    </div>
+  </div>
+</section>
+
+<section id="interests" class="wrap">
+  <h2 class="eyebrow">Beyond work</h2>
+  <h3 class="title">Interests</h3>
+  <div class="interests">
+    <span class="pill">Sports</span>
+    <span class="pill">Music</span>
+    <span class="pill">Fitness</span>
+    <span class="pill">Internet surfing</span>
+  </div>
+</section>
+
+<section id="langs" class="wrap">
+  <h2 class="eyebrow">Languages</h2>
+  <h3 class="title">Fluent in</h3>
+  <div class="langs">
+    <div class="l"><div class="name">Tamil</div><div class="modes">Reading · Writing · Speaking</div></div>
+    <div class="l"><div class="name">English</div><div class="modes">Reading · Writing · Speaking</div></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="glass foot-card">
+      <h3>Let's talk cloud.</h3>
+      <a class="email" href="mailto:psubash10746@gmail.com">psubash10746@gmail.com</a>
+    </div>
+    <div class="copy">Subash P — AWS Certified Solutions Architect – Associate</div>
+  </div>
+</footer>
+
+</body>
+</html>
